@@ -1,0 +1,10 @@
+{
+  "confirmado": false,
+  "zonas": [
+    { "id": "rm", "nombre": "Región Metropolitana", "precio": 3990 },
+    { "id": "centro", "nombre": "Zona centro", "precio": 5990 },
+    { "id": "norte", "nombre": "Zona norte", "precio": 7990 },
+    { "id": "sur", "nombre": "Zona sur", "precio": 7990 },
+    { "id": "austral", "nombre": "Zona austral", "precio": 12990 }
+  ]
+}

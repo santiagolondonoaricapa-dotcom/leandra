@@ -1,0 +1,200 @@
+[
+  {
+    "id": "romeo-gold",
+    "nombre": "Sandalias Romeo Gold",
+    "modelo": "Romeo",
+    "color": "Dorado",
+    "precio": 169990,
+    "moneda": "CLP",
+    "imagenes": [
+      "img/romeo-gold-1.jpg"
+    ],
+    "tallas": {
+      "34": true,
+      "35": true,
+      "36": false,
+      "37": true,
+      "38": false,
+      "39": false,
+      "40": true,
+      "41": false
+    },
+    "agotado": false,
+    "rating": 5,
+    "resenas": 11,
+    "descripcion": [
+      "Nuestros Guapos Romeo Gold son zapatos de fiesta a todo terreno y mega cómodos, ideales para novias, madrinas o invitadas que quieren dar la vida en un matrimonio por lo que priorizan la comodidad, y además su look es en tonos cálidos."
+    ]
+  },
+  {
+    "id": "romeo-silver",
+    "nombre": "Sandalias Romeo Silver",
+    "modelo": "Romeo",
+    "color": "Plateado",
+    "precio": 169990,
+    "moneda": "CLP",
+    "imagenes": [
+      "img/romeo-silver-1.jpg"
+    ],
+    "tallas": {
+      "34": false,
+      "35": true,
+      "36": true,
+      "37": false,
+      "38": false,
+      "39": false,
+      "40": false,
+      "41": true
+    },
+    "agotado": false,
+    "rating": 5,
+    "resenas": 11,
+    "descripcion": [
+      "Nuestros Guapos Romeo Silver son zapatos de fiesta a todo terreno y mega cómodos, ideales para novias, madrinas o invitadas que quieren dar la vida en un matrimonio por lo que priorizan la comodidad, y además su look es en tonos fríos."
+    ]
+  },
+  {
+    "id": "romeo-white",
+    "nombre": "Sandalias Romeo White",
+    "modelo": "Romeo",
+    "color": "Blanco",
+    "precio": 169990,
+    "moneda": "CLP",
+    "imagenes": [
+      "img/romeo-white-1.jpg"
+    ],
+    "tallas": {
+      "34": false,
+      "35": true,
+      "36": true,
+      "37": true,
+      "38": true,
+      "39": false,
+      "40": true,
+      "41": false
+    },
+    "agotado": false,
+    "rating": 0,
+    "resenas": 0,
+    "descripcion": [
+      "Nuestros Guapos Romeo White son zapatos de fiesta a todo terreno y mega cómodos, ideales para novias, madrinas o invitadas que quieren dar la vida en un matrimonio por lo que priorizan la comodidad, y además su look es en tonos cálidos.",
+      "El color blanco suave de estos Guapos es un buen complemento para vestidos de novia blancos en tonos cálidos como crema o beige, y como el blanco sigue siendo un neutro, podrás usarlos con múltiples alternativas de looks, logrando siempre un toque elegante y atemporal."
+    ]
+  },
+  {
+    "id": "romeo-nude",
+    "nombre": "Sandalias Romeo Nude",
+    "modelo": "Romeo",
+    "color": "Nude",
+    "precio": 169990,
+    "moneda": "CLP",
+    "imagenes": [
+      "img/romeo-nude-1.jpg"
+    ],
+    "tallas": {
+      "34": false,
+      "35": false,
+      "36": false,
+      "37": false,
+      "38": false,
+      "39": false,
+      "40": false,
+      "41": false
+    },
+    "agotado": true,
+    "rating": 5,
+    "resenas": 1,
+    "descripcion": [
+      "Nuestros Guapos Romeo Nude son zapatos de fiesta a todo terreno y mega cómodos, ideales para novias, madrinas o invitadas que quieren dar la vida en un matrimonio por lo que priorizan la comodidad, y además su look es en tonos fríos.",
+      "El color nude suave de estos Guapos es un buen complemento para vestidos de novia blancos en tonos fríos como blanco ostra, y como el nude sigue siendo un neutro, podrás usarlos con múltiples alternativas de looks, logrando siempre un toque elegante y atemporal.",
+      "De los favoritos de nuestras novias y madrinas."
+    ]
+  },
+  {
+    "id": "gael-gold",
+    "nombre": "Sandalias Gael Gold",
+    "modelo": "Gael",
+    "color": "Dorado",
+    "precio": 169990,
+    "moneda": "CLP",
+    "imagenes": [
+      "img/gael-gold-1.jpg"
+    ],
+    "tallas": {
+      "34": true,
+      "35": false,
+      "36": true,
+      "37": false,
+      "38": true,
+      "39": false,
+      "40": false,
+      "41": true
+    },
+    "agotado": false,
+    "rating": 5,
+    "resenas": 6,
+    "descripcion": [
+      "Un nuevo verano trae un nuevo amor...",
+      "Nuestros nuevos Guapos Gael Gold son zapatos de fiesta a todo terreno y mega cómodos, ideales para novias, madrinas o invitadas que quieren dar la vida en un matrimonio por lo que priorizan la comodidad, y además su look es en tonos cálidos.",
+      "El color dorado suave de estos Guapos es un buen complemento para vestidos de novia blancos en tonos cálidos como crema o beige, y como el dorado sigue siendo un neutro, podrás usarlos con múltiples alternativas de looks, logrando siempre un toque elegante y atemporal."
+    ]
+  },
+  {
+    "id": "gael-silver",
+    "nombre": "Sandalias Gael Silver",
+    "modelo": "Gael",
+    "color": "Plateado",
+    "precio": 169990,
+    "moneda": "CLP",
+    "imagenes": [
+      "img/gael-silver-1.jpg"
+    ],
+    "tallas": {
+      "34": false,
+      "35": true,
+      "36": true,
+      "37": false,
+      "38": true,
+      "39": false,
+      "40": true,
+      "41": true
+    },
+    "agotado": false,
+    "rating": 5,
+    "resenas": 2,
+    "descripcion": [
+      "Un nuevo verano trae un nuevo amor...",
+      "Nuestros Guapos Gael Silver son zapatos de fiesta a todo terreno y mega cómodos, ideales para novias, madrinas o invitadas que quieren dar la vida en un matrimonio por lo que priorizan la comodidad, y además su look es en tonos fríos.",
+      "El color plateado suave de estos Guapos es un buen complemento para vestidos de novia blancos en tonos fríos como blanco ostra, con bordados de pedrería brillante y el plateado como sigue siendo un neutro, podrás usar tus Gael Silver con múltiples alternativas de looks, logrando siempre un toque elegante y atemporal."
+    ]
+  },
+  {
+    "id": "gael-white",
+    "nombre": "Sandalias Gael White",
+    "modelo": "Gael",
+    "color": "Blanco",
+    "precio": 169990,
+    "moneda": "CLP",
+    "imagenes": [
+      "img/gael-white-1.jpg"
+    ],
+    "tallas": {
+      "34": false,
+      "35": true,
+      "36": true,
+      "37": true,
+      "38": true,
+      "39": true,
+      "40": true,
+      "41": false
+    },
+    "agotado": false,
+    "rating": 4,
+    "resenas": 1,
+    "descripcion": [
+      "Un nuevo verano trae un nuevo amor...",
+      "Nuestros Guapos Gael White son zapatos de fiesta a todo terreno y mega cómodos, ideales para novias, madrinas o invitadas que quieren dar la vida en un matrimonio por lo que priorizan la comodidad, y además su look es en tonos cálidos.",
+      "El color blanco suave de estos Guapos es un buen complemento para vestidos de novia blancos en tonos cálidos como crema o beige, y como el blanco sigue siendo un neutro, podrás usarlos con múltiples alternativas de looks, logrando siempre un toque elegante y atemporal."
+    ]
+  }
+]
