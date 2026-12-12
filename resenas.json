@@ -1,0 +1,26 @@
+[
+  {
+    "nombre": "Fernanda L.",
+    "estrellas": 5,
+    "foto": "img/resenas/clienta-1.jpg",
+    "texto": "Me recomendaron esta marca por ser cómoda y SE PASÓ! Yo no uso tacos hace años, pero con estos no..."
+  },
+  {
+    "nombre": "Maria Cristina A.",
+    "estrellas": 5,
+    "foto": "img/resenas/clienta-2.jpg",
+    "texto": "Son maravillosos, calce perfecto, comodísimos, repetí la compra en otro color."
+  },
+  {
+    "nombre": "Andrea B.",
+    "estrellas": 5,
+    "foto": "img/resenas/clienta-3.jpg",
+    "texto": "No saben lo comodisimos que son, no me los saqué en todo el matrimonio, fue en un jardín con..."
+  },
+  {
+    "nombre": "Francisca S.",
+    "estrellas": 5,
+    "foto": "img/resenas/clienta-4.jpg",
+    "texto": "Los ame!!! Baile toda la noche, y son muy cómodos me atendieron muy bien, me ayudaron cn una..."
+  }
+]
