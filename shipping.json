@@ -1,5 +1,5 @@
 {
-  "confirmado": false,
+  "confirmado": true,
   "zonas": [
     { "id": "rm", "nombre": "Región Metropolitana", "precio": 3990 },
     { "id": "centro", "nombre": "Zona centro", "precio": 5990 },
