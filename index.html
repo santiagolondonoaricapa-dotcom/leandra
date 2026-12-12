@@ -64,7 +64,18 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:10px}footer
 #nlmsg{min-height:20px;margin:8px 0 0;font-size:13px}.social{display:flex;gap:20px}.social svg{width:20px;height:20px;display:block}
 .fcopy{border-top:1px solid #222;padding:26px 0;font-size:12px}
 .wa{position:fixed;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:6}.wa svg{width:28px;height:28px}
-@media(prefers-reduced-motion:reduce){#drawer{transition:none}}
+.rev{margin-top:80px}.rev h2{font-size:clamp(24px,3vw,32px);text-align:center;margin-bottom:28px}
+.rv{position:relative}
+.rtrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 4px 30px;scrollbar-width:none}.rtrack::-webkit-scrollbar{display:none}
+.rc{flex:0 0 calc((100% - 60px)/4);scroll-snap-align:start;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.1);overflow:hidden;text-align:center;display:flex;flex-direction:column}
+.rp{aspect-ratio:306/220;background:var(--pearl)}.rp img{width:100%;height:100%;object-fit:cover;display:block}
+.rs{position:relative;margin:-28px auto 0;width:max-content;background:#fff;border-radius:8px;padding:9px 16px;box-shadow:0 2px 8px rgba(0,0,0,.12);color:var(--star);font-size:21px;letter-spacing:2px;line-height:1}
+.rn{font-size:20px;margin:18px 16px 8px;display:flex;justify-content:center;align-items:center;gap:6px}.rn svg{width:15px;height:15px;flex:none}
+.rt{margin:0;padding:0 20px 28px}
+.rarr{position:absolute;top:42%;width:46px;height:46px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);display:grid;place-items:center;color:#777}.rarr:hover{color:var(--ink)}.rarr svg{width:20px;height:20px}
+.rarr[hidden]{display:none}.rprev{left:-22px}.rnext{right:-22px}
+@media(max-width:1000px){.rc{flex-basis:calc((100% - 20px)/2.2)}}@media(max-width:600px){.rc{flex-basis:78%}.rarr{display:none}}
+@media(prefers-reduced-motion:reduce){#drawer{transition:none}.rtrack{scroll-behavior:auto}}
 </style></head><body>
 <header><div class="hin">
 <a class="logo" href="#catalogo" aria-label="Leandra, ir al catálogo"><img src="img/logo.png" alt="Leandra"></a>
@@ -92,7 +103,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:10px}footer
 const WHATSAPP="56934850419";
 const $=s=>document.querySelector(s);let P=[],cart=[];
 try{cart=JSON.parse(localStorage.getItem("cart")||"[]")}catch(e){}
-let Z=[],zona="",query="";try{zona=localStorage.getItem("zona")||""}catch(e){}
+let Z=[],zona="",query="",R=[];try{zona=localStorage.getItem("zona")||""}catch(e){}
 const zsel=()=>`<div class="label">Zona de envío</div><select class="zsel" aria-label="Zona de envío"><option value="">Elige la zona de tu dirección</option>${Z.map(z=>`<option value="${z.id}" ${z.id===zona?"selected":""}>${z.nombre} · ${fmt(z.precio)}</option>`).join("")}</select>`;
 const bindZ=()=>document.querySelectorAll(".zsel").forEach(s=>s.onchange=()=>setZona(s.value));
 const setZona=v=>{zona=v;try{localStorage.setItem("zona",v)}catch(e){}document.querySelectorAll(".zsel").forEach(s=>s.value=v);tot()};
@@ -102,7 +113,14 @@ const fmt=n=>"$"+n.toLocaleString("es-CL")+" CLP",find=id=>P.find(p=>p.id===id);
 const stars=p=>p.resenas?`<div class="stars">${"★".repeat(p.rating)}${"☆".repeat(5-p.rating)}<small>(${p.resenas})</small></div>`:"";
 const img=s=>`<img src="${s}" alt="" onerror="this.style.visibility='hidden'">`;
 const save=()=>{try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}renderCart()};
-function home(){const L=P.filter(p=>(p.nombre+" "+p.color).toLowerCase().includes(query));$("#app").innerHTML=`<div class="intro"><h1>Zapatos para el día que importa</h1><p>Sandalias de plataforma cómodas para novias, madrinas e invitadas.</p></div>${L.length?"":"<p>No encontramos resultados para tu búsqueda.</p>"}<div class="grid">${L.map(p=>`<a class="card" href="#${p.id}"><div class="ph">${img(p.imagenes[0])}${p.agotado?'<span class="tag">Agotado</span>':""}</div><h2>${p.nombre}</h2>${stars(p)}<div class="price">${fmt(p.precio)}</div></a>`).join("")}</div>`}
+const CHK='<svg viewBox="0 0 24 24" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const revHTML=()=>R.length?`<section class="rev" aria-label="Opiniones de clientas"><h2>Lo que dicen nuestras clientas</h2><div class="rv"><div class="rtrack" id="rtrack" tabindex="0">${R.map(r=>`<article class="rc"><div class="rp">${r.foto?img(r.foto):""}</div><div class="rs" role="img" aria-label="${r.estrellas||5} de 5 estrellas">${"★".repeat(r.estrellas||5)}</div><h3 class="rn">${r.nombre}${CHK}</h3><p class="rt">${r.texto}</p></article>`).join("")}</div>
+<button class="rarr rprev" id="rprev" aria-label="Anterior" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="rarr rnext" id="rnext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></section>`:"";
+const bindRev=()=>{const t=$("#rtrack");if(!t)return;const a=$("#rprev"),b=$("#rnext");
+const upd=()=>{a.hidden=t.scrollLeft<8;b.hidden=t.scrollLeft+t.clientWidth>=t.scrollWidth-8};
+a.onclick=()=>t.scrollBy({left:-t.clientWidth*.8});b.onclick=()=>t.scrollBy({left:t.clientWidth*.8});t.onscroll=upd;upd()};
+function home(){const L=P.filter(p=>(p.nombre+" "+p.color).toLowerCase().includes(query));$("#app").innerHTML=`<div class="intro"><h1>Zapatos para el día que importa</h1><p>Sandalias de plataforma cómodas para novias, madrinas e invitadas.</p></div>${L.length?"":"<p>No encontramos resultados para tu búsqueda.</p>"}<div class="grid">${L.map(p=>`<a class="card" href="#${p.id}"><div class="ph">${img(p.imagenes[0])}${p.agotado?'<span class="tag">Agotado</span>':""}</div><h2>${p.nombre}</h2>${stars(p)}<div class="price">${fmt(p.precio)}</div></a>`).join("")}</div>${query?"":revHTML()}`;bindRev()}
 function pdp(id){const p=find(id);if(!p)return home();let talla=null,q=1;
 const wa=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, me interesa "+p.nombre+" en otra talla")}`;
 $("#app").innerHTML=`<a class="back" href="#catalogo">← Volver al catálogo</a><div class="pdp"><div><div class="ph" id="main">${img(p.imagenes[0])}</div><div class="thumbs">${p.imagenes.length<2?"":p.imagenes.map((s,i)=>`<button data-i="${i}" aria-label="Foto ${i+1}" ${i?"":'aria-current="true"'}>${img(s)}</button>`).join("")}</div></div>
@@ -141,5 +159,5 @@ $("#wa").href="https://wa.me/"+WHATSAPP;
 $("#nl").onsubmit=async e=>{e.preventDefault();const m=$("#nlmsg");try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(e.target)).toString()});if(!r.ok)throw 0;e.target.reset();m.textContent="¡Gracias por suscribirte!"}catch(x){m.textContent="No se pudo enviar. Intenta de nuevo."}};
 function route(){$("#drawer").classList.remove("open");ddClose();const h=location.hash;scrollTo(0,0);
 h==="#gracias"?gracias():PAGES[h.slice(1)]?page(h.slice(1)):find(h.slice(1))?pdp(h.slice(1)):home()}
-Promise.all([fetch("products.json").then(r=>r.json()),fetch("shipping.json").then(r=>r.json())]).then(([d,s])=>{P=d;Z=s.zonas;$("#ddmenu").innerHTML=`<a href="#catalogo">Ver todos</a>`+P.map(p=>`<a href="#${p.id}">${p.nombre}</a>`).join("");renderCart();route();addEventListener("hashchange",route)});
+Promise.all([fetch("products.json").then(r=>r.json()),fetch("shipping.json").then(r=>r.json()),fetch("resenas.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,s,rv])=>{P=d;R=rv;Z=s.zonas;$("#ddmenu").innerHTML=`<a href="#catalogo">Ver todos</a>`+P.map(p=>`<a href="#${p.id}">${p.nombre}</a>`).join("");renderCart();route();addEventListener("hashchange",route)});
 </script></body></html>
