@@ -11,9 +11,23 @@
 h1,h2,.logo{font-family:Fraunces,Georgia,serif;font-weight:400;margin:0}
 button{font:inherit;cursor:pointer}a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-.logo{font-size:30px;letter-spacing:.04em;text-decoration:none}
-.cartbtn{background:none;border:1px solid var(--ink);padding:8px 16px;border-radius:99px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.hin{display:flex;align-items:center;gap:40px;max-width:1200px;margin:auto;padding:0 5vw;min-height:84px}
+.logo{display:block;flex:none;line-height:0}.logo img{height:26px;width:auto;display:block}
+.hnav{flex:1;display:flex;align-items:center}
+.dd{position:relative}
+.ddbtn{background:none;border:0;padding:12px 0;font:400 14px/1 Jost,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4b4852;display:flex;align-items:center;gap:6px}
+.ddbtn:hover{color:var(--ink)}.ddbtn svg{width:12px;height:12px;transition:transform .2s}.ddbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddmenu{display:none;position:absolute;top:100%;left:-16px;min-width:240px;background:#fff;border:1px solid var(--line);padding:8px 0;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.ddbtn[aria-expanded=true]+.ddmenu{display:block}
+.ddmenu a{display:block;padding:9px 16px;text-decoration:none;color:#4b4852}.ddmenu a:hover{background:var(--pearl);color:var(--ink)}
+.hicons{display:flex;align-items:center;gap:6px;margin-left:auto}
+.ib{position:relative;background:none;border:0;width:42px;height:42px;display:grid;place-items:center;color:var(--ink);border-radius:50%}
+.ib:hover{background:var(--pearl)}.ib svg{width:22px;height:22px}
+.badge{position:absolute;top:3px;right:1px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px;line-height:17px;text-align:center}.badge:empty,.badge[data-n="0"]{display:none}
+#sbar{display:none;border-top:1px solid var(--line);padding:12px 5vw}#sbar.open{display:block}
+#sbar input{display:block;width:100%;max-width:1200px;margin:auto;border:0;border-bottom:1px solid var(--ink);padding:8px 0;font:inherit;outline:0;background:none;color:var(--ink)}
+@media(max-width:760px){.hin{flex-wrap:wrap;gap:0 12px;min-height:0;padding-top:14px;padding-bottom:4px}.logo img{height:22px}.hnav{order:3;flex-basis:100%}.hicons{order:2}}
 main{padding:40px 5vw 80px;max-width:1200px;margin:auto}
 .intro{max-width:560px;margin-bottom:36px}.intro h1{font-size:clamp(32px,5vw,52px);line-height:1.1}.intro p{color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 20px}
@@ -52,13 +66,19 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:10px}footer
 .wa{position:fixed;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:6}.wa svg{width:28px;height:28px}
 @media(prefers-reduced-motion:reduce){#drawer{transition:none}}
 </style></head><body>
-<header><a class="logo" href="#catalogo">Leandra</a><button class="cartbtn" id="openCart">Carrito (<span id="count">0</span>)</button></header>
+<header><div class="hin">
+<a class="logo" href="#catalogo" aria-label="Leandra, ir al catálogo"><img src="img/logo.png" alt="Leandra"></a>
+<nav class="hnav" aria-label="Principal"><div class="dd"><button class="ddbtn" id="ddbtn" aria-expanded="false" aria-controls="ddmenu">Zapatos novias &amp; fiesta<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></button><div class="ddmenu" id="ddmenu"></div></div></nav>
+<div class="hicons"><button class="ib" id="sbtn" aria-label="Buscar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+<button class="ib" id="openCart" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="badge" id="count" data-n="0"></span></button></div>
+</div>
+<div id="sbar"><input id="q" type="search" placeholder="Buscar zapatos" aria-label="Buscar zapatos" autocomplete="off"></div></header>
 <main id="app"></main>
 <aside id="drawer" aria-label="Carrito"><div style="display:flex;justify-content:space-between"><h2>Tu carrito</h2><button class="rm" id="closeCart">Cerrar</button></div>
 <div class="items" id="items"></div><div id="zcart"></div><div class="total" style="font-weight:400"><span>Envío</span><span id="env"></span></div><div class="total"><span>Total</span><span id="total"></span></div>
 <p class="err" id="cerr"></p><button class="btn main" id="payCart">Pagar con tarjeta</button></aside>
 <footer><div class="fin"><div class="fgrid">
-<div><img class="flogo" src="img/logo.png" alt="Leandra"></div>
+<div><img class="flogo" src="img/logo-blanco.png" alt="Leandra"></div>
 <div><h3>Ayuda</h3><ul><li><a href="#catalogo">Buscar</a></li><li><a href="#despachos">Despachos</a></li><li><a href="#terminos">Términos y condiciones</a></li><li><a href="#cambios">Políticas de cambios y devoluciones</a></li></ul></div>
 <div><h3>Tienda</h3><p>Alonso de Córdova 3791, Vitacura.</p><p><strong>Horario:</strong></p><ul class="hrs"><li>Lunes 11:00 a 15:00 hrs</li><li>Martes a Sábado 11:00 a 19:30 hrs</li></ul></div></div>
 <div class="fnews"><form id="nl" name="newsletter" method="POST" data-netlify="true"><h3>#LeandraLovers Newsletter</h3><input type="hidden" name="form-name" value="newsletter">
@@ -72,7 +92,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:10px}footer
 const WHATSAPP="56934850419";
 const $=s=>document.querySelector(s);let P=[],cart=[];
 try{cart=JSON.parse(localStorage.getItem("cart")||"[]")}catch(e){}
-let Z=[],zona="";try{zona=localStorage.getItem("zona")||""}catch(e){}
+let Z=[],zona="",query="";try{zona=localStorage.getItem("zona")||""}catch(e){}
 const zsel=()=>`<div class="label">Zona de envío</div><select class="zsel" aria-label="Zona de envío"><option value="">Elige la zona de tu dirección</option>${Z.map(z=>`<option value="${z.id}" ${z.id===zona?"selected":""}>${z.nombre} · ${fmt(z.precio)}</option>`).join("")}</select>`;
 const bindZ=()=>document.querySelectorAll(".zsel").forEach(s=>s.onchange=()=>setZona(s.value));
 const setZona=v=>{zona=v;try{localStorage.setItem("zona",v)}catch(e){}document.querySelectorAll(".zsel").forEach(s=>s.value=v);tot()};
@@ -82,7 +102,7 @@ const fmt=n=>"$"+n.toLocaleString("es-CL")+" CLP",find=id=>P.find(p=>p.id===id);
 const stars=p=>p.resenas?`<div class="stars">${"★".repeat(p.rating)}${"☆".repeat(5-p.rating)}<small>(${p.resenas})</small></div>`:"";
 const img=s=>`<img src="${s}" alt="" onerror="this.style.visibility='hidden'">`;
 const save=()=>{try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}renderCart()};
-function home(){$("#app").innerHTML=`<div class="intro"><h1>Zapatos para el día que importa</h1><p>Sandalias de plataforma cómodas para novias, madrinas e invitadas.</p></div><div class="grid">${P.map(p=>`<a class="card" href="#${p.id}"><div class="ph">${img(p.imagenes[0])}${p.agotado?'<span class="tag">Agotado</span>':""}</div><h2>${p.nombre}</h2>${stars(p)}<div class="price">${fmt(p.precio)}</div></a>`).join("")}</div>`}
+function home(){const L=P.filter(p=>(p.nombre+" "+p.color).toLowerCase().includes(query));$("#app").innerHTML=`<div class="intro"><h1>Zapatos para el día que importa</h1><p>Sandalias de plataforma cómodas para novias, madrinas e invitadas.</p></div>${L.length?"":"<p>No encontramos resultados para tu búsqueda.</p>"}<div class="grid">${L.map(p=>`<a class="card" href="#${p.id}"><div class="ph">${img(p.imagenes[0])}${p.agotado?'<span class="tag">Agotado</span>':""}</div><h2>${p.nombre}</h2>${stars(p)}<div class="price">${fmt(p.precio)}</div></a>`).join("")}</div>`}
 function pdp(id){const p=find(id);if(!p)return home();let talla=null,q=1;
 const wa=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, me interesa "+p.nombre+" en otra talla")}`;
 $("#app").innerHTML=`<a class="back" href="#catalogo">← Volver al catálogo</a><div class="pdp"><div><div class="ph" id="main">${img(p.imagenes[0])}</div><div class="thumbs">${p.imagenes.length<2?"":p.imagenes.map((s,i)=>`<button data-i="${i}" aria-label="Foto ${i+1}" ${i?"":'aria-current="true"'}>${img(s)}</button>`).join("")}</div></div>
@@ -100,7 +120,7 @@ const need=()=>talla?true:($("#e").textContent="Elige una talla.",false);
 $("#add").onclick=()=>{if(!need())return;$("#e").textContent="";const x=cart.find(i=>i.id===id&&i.talla===talla);x?x.qty+=q:cart.push({id,talla,qty:q});save();$("#drawer").classList.add("open")};
 $("#buy").onclick=()=>{if(need())pay([{id,talla,qty:q}],$("#e"))}}
 function gracias(){cart=[];save();$("#app").innerHTML=`<div class="intro"><h1>¡Gracias por tu compra!</h1><p>Recibirás la confirmación por correo. Te contactaremos para coordinar el envío.</p><a class="back" href="#catalogo">Volver a la tienda</a></div>`}
-function renderCart(){$("#count").textContent=cart.reduce((a,i)=>a+i.qty,0);
+function renderCart(){{const n=cart.reduce((a,i)=>a+i.qty,0);$("#count").textContent=n||"";$("#count").dataset.n=n}
 $("#items").innerHTML=cart.length?cart.map((i,k)=>{const p=find(i.id);return p?`<div class="row"><div class="ph">${img(p.imagenes[0])}</div><div><strong>${p.nombre}</strong><br>Talla ${i.talla} · x${i.qty}<br>${fmt(p.precio*i.qty)}<br><button class="rm" data-k="${k}">Quitar</button></div></div>`:""}).join(""):"<p>Tu carrito está vacío.</p>";
 tot();if(!$("#zcart").firstChild){$("#zcart").innerHTML=zsel();bindZ()}
 document.querySelectorAll(".rm[data-k]").forEach(b=>b.onclick=()=>{cart.splice(b.dataset.k,1);save()})}
@@ -112,9 +132,14 @@ $("#payCart").onclick=()=>pay(cart,$("#cerr"));
 const PAGES={despachos:"Despachos",terminos:"Términos y condiciones",cambios:"Políticas de cambios y devoluciones"};
 const page=k=>{$("#app").innerHTML=`<div class="legal"><h1>${PAGES[k]}</h1><div id="lb"></div></div>`;
 fetch(`legal/${k}.html`).then(r=>r.ok?r.text():Promise.reject()).catch(()=>"<p>Contenido pendiente: aquí va el texto de esta página.</p>").then(t=>{$("#lb").innerHTML=t})};
+const ddClose=()=>{$("#ddbtn").setAttribute("aria-expanded","false")};
+$("#ddbtn").onclick=e=>{e.stopPropagation();const b=$("#ddbtn");b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true")};
+addEventListener("click",e=>{if(!e.target.closest(".dd"))ddClose()});addEventListener("keydown",e=>{if(e.key==="Escape")ddClose()});
+$("#sbtn").onclick=()=>{const o=$("#sbar").classList.toggle("open");$("#sbtn").setAttribute("aria-expanded",o);if(o)$("#q").focus();else{query="";$("#q").value="";route()}};
+$("#q").oninput=e=>{query=e.target.value.trim().toLowerCase();const h=location.hash.slice(1);if(h&&h!=="catalogo")location.hash="#catalogo";else home()};
 $("#wa").href="https://wa.me/"+WHATSAPP;
 $("#nl").onsubmit=async e=>{e.preventDefault();const m=$("#nlmsg");try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(e.target)).toString()});if(!r.ok)throw 0;e.target.reset();m.textContent="¡Gracias por suscribirte!"}catch(x){m.textContent="No se pudo enviar. Intenta de nuevo."}};
-function route(){$("#drawer").classList.remove("open");const h=location.hash;scrollTo(0,0);
+function route(){$("#drawer").classList.remove("open");ddClose();const h=location.hash;scrollTo(0,0);
 h==="#gracias"?gracias():PAGES[h.slice(1)]?page(h.slice(1)):find(h.slice(1))?pdp(h.slice(1)):home()}
-Promise.all([fetch("products.json").then(r=>r.json()),fetch("shipping.json").then(r=>r.json())]).then(([d,s])=>{P=d;Z=s.zonas;renderCart();route();addEventListener("hashchange",route)});
+Promise.all([fetch("products.json").then(r=>r.json()),fetch("shipping.json").then(r=>r.json())]).then(([d,s])=>{P=d;Z=s.zonas;$("#ddmenu").innerHTML=`<a href="#catalogo">Ver todos</a>`+P.map(p=>`<a href="#${p.id}">${p.nombre}</a>`).join("");renderCart();route();addEventListener("hashchange",route)});
 </script></body></html>
